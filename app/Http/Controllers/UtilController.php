@@ -349,6 +349,7 @@ class UtilController extends Controller
         Log::debug('UtilController::deploy');
         $already_running_deployment = Deployment::where('running', 1)->first();
         while ($already_running_deployment != null) {
+            Log::debug('UtilController::deploy - Existing deployment running, waiting for completion.');
             sleep(5);
             $already_running_deployment = Deployment::where('running', 1)->first();
         }
