@@ -349,6 +349,7 @@ class UtilController extends Controller
         Log::debug('UtilController::deploy');
         $already_running_deployment = Deployment::where('running', 1)->first();
         while ($already_running_deployment != null) {
+            Log::debug('UtilController::deploy - Existing deployment running, waiting for completion.');
             sleep(5);
             $already_running_deployment = Deployment::where('running', 1)->first();
         }
@@ -363,7 +364,8 @@ class UtilController extends Controller
         $githubHash = $request->header('X-Hub-Signature');
 
         $localToken = config('app.deploy_secret');
-        Log::debug('UtilController::deploy - local secret = ' . $localToken);
+        // Uncomment for debugging.
+        //Log::debug('UtilController::deploy - local secret = ' . $localToken);
         $localHash = 'sha1=' . hash_hmac('sha1', $githubPayload, $localToken, false);
         Log::debug('UtilController::deploy - githubhash = ' . $githubHash);
         Log::debug('UtilController::deploy - localhash = ' . $localHash);
@@ -400,7 +402,8 @@ class UtilController extends Controller
             Log::info('Deployment not performed - hash/branch not correct for this gateway.');
             Log::info('githubHash = ' . $githubHash);
             Log::info('localHash  = ' . $localHash);
-            Log::info('localToken = ' . $localToken);
+            // Uncomment when debugging
+            //Log::debug('localToken = ' . $localToken);
         }
         Log::info('-------- Deployment FINISHED --------');
 
