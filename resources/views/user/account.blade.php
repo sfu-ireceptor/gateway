@@ -27,26 +27,30 @@
 			  		<p><strong>Password</strong><br /> <a href="/user/change-password">Change password</a></p>
 					<p>
                         <strong>Subscription</strong>
-	                    @if (str_contains($user->status, "Commercial"))
+	                    @if (str_contains($user->status, "Commercial")||str_contains($user->status, "Academic"))
                             <br />
                             @if( $now > $user->stripe_subscription_end ) 
                                 {{ $user->status}} (expired):
+                                <br />
+                                {{ $user->stripe_subscription_start }} - {{  $user->stripe_subscription_end }}
+                                <br />
+                                <a href="https://billing.stripe.com/p/login/bJecN7bpo0oObx6alBbfO00">Manage your subscription</a>
                             @else
                                 {{ $user->status}}:
+                                <br />
+                                {{ $user->stripe_subscription_start }} - {{  $user->stripe_subscription_end }}
+                                <br />
+                                <a href="https://billing.stripe.com/p/login/bJecN7bpo0oObx6alBbfO00">Manage your subscription</a>
                             @endif
-                            <br />
-                            {{ $user->stripe_subscription_start }} - {{  $user->stripe_subscription_end }}
-                            <br />
-                            <a href="https://billing.stripe.com/p/login/bJecN7bpo0oObx6alBbfO00">Manage your subscription</a>
-                        @elseif (str_contains($user->status, "Limited"))
-                            <br /> {{ $user->status}}
-<p>Note: iReceptor uses subscriptions to manage access to the iReceptor Gateway. You have a "Limited" account because you do not have an active subscription on the iReceptor Gateway. Please visit the <a href="/register">Registration page</a> to create a subscription. Please refer to the <a href="/subscriptions">Subscriptions page</a> to get more details on the types of subscriptions available. 
-
-<p> If you have paid for an Academic subscription and still have a limited account, this is because your academic email is not from an easily identified academic domain name. The iReceptor team will confirm the validity of your email shortly and approve your academic subscription. You can request an Academic Approval below.</p> 
-<br><a href="/user/request-academic-upgrade">Request Academic Approval</a>
                         @else 
                             <br /> {{ $user->status}}
                         @endif
+                        @if (str_contains($user->status, "Limited"))
+<p>Note: iReceptor uses subscriptions to manage access to the iReceptor Gateway. You have a "Limited" account because you do not have an active subscription on the iReceptor Gateway. Please visit the <a href="/register">Registration page</a> to create a subscription. Please refer to the <a href="/subscriptions">Subscriptions page</a> to get more details on the types of subscriptions available. If you believe you have a valid subscription and your account is "Limited" please contact <a href="mailto:support@ireceptor.org">support@ireceptor.org</a>.
+
+<p> If you have paid for an Academic subscription and still have a limited account, this is because your academic email is not from an easily identified academic domain name. The iReceptor team will confirm the validity of your email shortly and approve your academic subscription. You can request an Academic Approval below.</p> 
+<br><a href="/user/request-academic-upgrade">Request Academic Approval</a>
+                       @endif
                     </p>
 			  </div>
 			</div>
