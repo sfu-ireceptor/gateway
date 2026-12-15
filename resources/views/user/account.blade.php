@@ -40,14 +40,10 @@
                             <a href="https://billing.stripe.com/p/login/bJecN7bpo0oObx6alBbfO00">Manage your subscription</a>
                         @elseif (str_contains($user->status, "Limited"))
                             <br /> {{ $user->status}}
-<p>Note: iReceptor uses subscriptions to manage access to the iReceptor Gateway. You have a "Limited" account because you have either not confirmed your Academic email or have not paid for a Commercial subscription.
+<p>Note: iReceptor uses subscriptions to manage access to the iReceptor Gateway. You have a "Limited" account because you do not have an active subscription on the iReceptor Gateway. Please visit the <a href="/register">Registration page</a> to create a subscription. Please refer to the <a href="/subscriptions">Subscriptions page</a> to get more details on the types of subscriptions available. 
 
-<p> If you are an academic user, please change the email you are using to your academic email in your personal information.
-
-<p> If you are using an academic email and still have a limited account, this is because your academic email is not from an easily identified academic domain name. You can request an Academic Approval below. If you choose this option, the iReceptor team will contact you to determine your eligibility for an Academic subscription.
+<p> If you have paid for an Academic subscription and still have a limited account, this is because your academic email is not from an easily identified academic domain name. The iReceptor team will confirm the validity of your email shortly and approve your academic subscription. You can request an Academic Approval below.</p> 
 <br><a href="/user/request-academic-upgrade">Request Academic Approval</a>
-
-<p> If you are a Commercial user, please go to the <a href="/register">Subscribe</a> page and choose a commercial subscription package.
                         @else 
                             <br /> {{ $user->status}}
                         @endif
