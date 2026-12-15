@@ -8,7 +8,7 @@
 	<h1>iReceptor Subscription Classes</h1> 
 
     <p>
-<p><strong>In order to sustain the iReceptor Gateway and the iReceptor AIRR Data Commons repositories as resources to the community, as of Dec 15, 2026 iReceptor will be charging for access to the iReceptor Gateway.</strong></p> <p><strong>Why is this necessary?</strong> Sustainable funding to support <a href="https://globalbiodata.org/" class="external" target="_blank">global biodata resources</a> is challenging, in particular in <a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-104.html" class="external" target="_blank">today's difficult international funding environment.</a> Biodata resources are <a href="https://doi.org/10.1093/genetics/iyag274" class="external" target="_blank">continually at existential risk due to funding challenges</a>. We are no longer able to sustain the platform through grant funding, and it is now necessary to charge for use.</p> 
+<p><strong>In order to sustain the iReceptor Gateway and the iReceptor AIRR Data Commons repositories as resources to the community, as of Dec 15, 2026 iReceptor is charging for access to the iReceptor Gateway.</strong></p> <p><strong>Why is this necessary?</strong> Sustainable funding to support <a href="https://globalbiodata.org/" class="external" target="_blank">global biodata resources</a> is challenging, in particular in <a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-104.html" class="external" target="_blank">today's difficult international funding environment.</a> Biodata resources are <a href="https://doi.org/10.1093/genetics/iyag274" class="external" target="_blank">continually at existential risk due to funding challenges</a>. We are no longer able to sustain the platform through grant funding, and it is now necessary to charge for use.</p> 
 </p>
 	<p class="subscription_intro">
 You can create an iReceptor Subscription on the
@@ -23,7 +23,7 @@ pages. The types of iReceptor Gateway subscriptions are listed below:</p>
 		<div class="col-md-6 commercial">
            <h2>Commercial Subscription</h2>
 <p>
-A paid subscription (monthly or yearly) for commercial users, charged monthly.
+A paid subscription (monthly or yearly) for commercial users.
 This includes access to:
 </p>
 <ul>
