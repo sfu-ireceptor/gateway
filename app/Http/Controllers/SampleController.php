@@ -348,8 +348,11 @@ class SampleController extends Controller
             // repository.
             if (isset($sample->real_rest_service_id)) {
                 $rs = RestService::find($sample->real_rest_service_id);
-                $sample_list[$key]->rest_service_info_url = $rs->url . 'info';
-                $sample_list[$key]->rest_service_base_url = $rs->baseURL();
+                // the repository may no longer exist in the database
+                if ($rs != null) {
+                    $sample_list[$key]->rest_service_info_url = $rs->url . 'info';
+                    $sample_list[$key]->rest_service_base_url = $rs->baseURL();
+                }
             }
         }
         $samples_with_sequences = Sample::sort_sample_list($sample_list, $sort_column, $sort_order);

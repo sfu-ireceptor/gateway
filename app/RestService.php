@@ -23,6 +23,9 @@ class RestService extends Model
     {
         if ($method == 'find') {
             $rs = parent::__call($method, $parameters);
+            if ($rs == null) {
+                return null;
+            }
             $display_name = self::getDisplayName($rs);
             $rs->display_name = $display_name;
 
