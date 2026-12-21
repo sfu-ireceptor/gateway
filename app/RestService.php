@@ -1895,7 +1895,7 @@ class RestService extends Model
     //   },
     //   "format": "tsv"
     // }
-    public static function sequences_data($filters, $folder_path, $username = '', $expected_nb_sequences_by_rs)
+    public static function sequences_data($filters, $folder_path, $username, $expected_nb_sequences_by_rs)
     {
         $now = time();
 
@@ -2223,7 +2223,7 @@ class RestService extends Model
         return $final_response_list2;
     }
 
-    public static function clones_data($filters, $folder_path, $username = '', $expected_nb_clones_by_rs, $clone_list_by_rs = [])
+    public static function clones_data($filters, $folder_path, $username, $expected_nb_clones_by_rs, $clone_list_by_rs = [])
     {
         $now = time();
 
@@ -2315,7 +2315,7 @@ class RestService extends Model
         return $final_response_list;
     }
 
-    public static function cell_id_list_from_expression_query($filters, $username = '', $expected_nb_cells_by_rs)
+    public static function cell_id_list_from_expression_query($filters, $username, $expected_nb_cells_by_rs)
     {
         // build list of services to query
         $rs_list = [];
@@ -2386,7 +2386,7 @@ class RestService extends Model
         return $final_response_list;
     }
 
-    public static function cell_id_list($filters, $username = '', $expected_nb_cells_by_rs)
+    public static function cell_id_list($filters, $username, $expected_nb_cells_by_rs)
     {
         // reduce list of services to query
         $rs_list = [];
@@ -2456,7 +2456,7 @@ class RestService extends Model
         return $final_response_list;
     }
 
-    public static function sequences_data_from_cell_ids($cell_ids_by_rs, $folder_path, $username = '', $expected_nb_cells_by_rs)
+    public static function sequences_data_from_cell_ids($cell_ids_by_rs, $folder_path, $username, $expected_nb_cells_by_rs)
     {
         $now = time();
 
@@ -2534,7 +2534,7 @@ class RestService extends Model
         return $final_response_list;
     }
 
-    public static function cells_data($filters, $folder_path, $username = '', $expected_nb_cells_by_rs, $cell_id_list_by_rs = [])
+    public static function cells_data($filters, $folder_path, $username, $expected_nb_cells_by_rs, $cell_id_list_by_rs = [])
     {
         $now = time();
 
@@ -2617,7 +2617,7 @@ class RestService extends Model
         return $final_response_list;
     }
 
-    public static function expression_data_from_cell_ids($cell_ids_by_rs, $folder_path, $username = '', $cell_response_list)
+    public static function expression_data_from_cell_ids($cell_ids_by_rs, $folder_path, $username, $cell_response_list)
     {
         // build list of services to query
         $rs_list = [];
@@ -2687,7 +2687,7 @@ class RestService extends Model
         return $final_response_list;
     }
 
-    public static function reactivity_data_from_cell_ids($cell_ids_by_rs, $folder_path, $username = '', $cell_response_list)
+    public static function reactivity_data_from_cell_ids($cell_ids_by_rs, $folder_path, $username, $cell_response_list)
     {
         // Build list of services to query from the original response
         $rs_list = [];
