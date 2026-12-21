@@ -721,7 +721,7 @@ class Tapis
         return $this->doHTTPRequest($client, 'PUT', $url, $token, $variables);
     }
 
-    public function doPUTRequestWithJSON($client, $url, $token, $variables = [], $body)
+    public function doPUTRequestWithJSON($client, $url, $token, $variables, $body)
     {
         // convert body object to json
         $json = json_encode($body, JSON_PRETTY_PRINT);

@@ -121,8 +121,8 @@ class Clones
         return $filtered_samples_by_rs;
     }
 
-    public static function clonesTSVFolder($filters, $username, $url = '',
-                                           $sample_filters = [], $download_data)
+    public static function clonesTSVFolder($filters, $username, $url,
+                                           $sample_filters, $download_data)
     {
         // allow more time than usual for this request
         set_time_limit(config('ireceptor.gateway_file_request_timeout'));

@@ -1,7 +1,7 @@
-FROM php:7.4-apache
+FROM php:8.3-apache
 
-# install MongoDB PHP extension
-RUN pecl install mongodb && echo "extension=mongodb.so" > /usr/local/etc/php/conf.d/mongo.ini
+# install MongoDB PHP extension (1.x: the locked mongodb/mongodb library requires ext-mongodb ^1.15)
+RUN pecl install mongodb-1.21.16 && echo "extension=mongodb.so" > /usr/local/etc/php/conf.d/mongo.ini
 
 # install zip, composer
 RUN apt-get update && \
